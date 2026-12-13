@@ -4,30 +4,20 @@ import {
   Gift,
   Sparkles,
   Flame,
-  Coffee,
-  Utensils,
   Crown,
   Lock,
-  Unlock,
   Plus,
   Edit3,
   Check,
   X,
   RotateCcw,
-  Star,
-  Smile,
-  Send,
-  Eye,
   Settings,
-  Music,
-  Award,
   Cake,
   PartyPopper,
-  Zap,
-  Trophy,
-  ChevronRight,
-  HelpCircle,
   FastForward,
+  Camera,
+  Laugh,
+  MessageCircleHeart,
 } from "lucide-react";
 
 /**
@@ -116,77 +106,218 @@ const INITIAL_COUPONS = [
     borderLight: "border-purple-200",
     scratched: false,
     claimed: false,
-    locked: true, // Déblocable via le mini-défi d'amour
+    locked: true,
   },
 ];
 
-const INITIAL_LOVE_NOTE = `Joyeux Anniversaire ma chère Henintsoa ! 🎂❤️\n\nChaque jour à tes côtés est un cadeau, mais aujourd'hui c'est TA journée et j'avais envie de te gâter comme une reine. Que tu aies envie de tendresse, de rires ou d'une soirée un peu plus pimentée, pioche dans ces bons quand tu le souhaites.\n\nJe t'aime à la folie ❤️`;
+const INITIAL_PETIT_MOT = `Joyeux Anniversaire ma chère Bekizitina! 🎂❤️\n\nRien que de te voir sourire, mon cœur fait déjà des pirouettes. Aujourd'hui c'est ton jour, alors promets-moi de briller, de rigoler fort et de me laisser te chouchouter comme une princesse (un peu coquine sur les bords 😉).\n\nMerci d'être ma plus belle évidence. Je t'aime Piso ! ❤️`;
 
-const INITIAL_QUIZ = [
-  {
-    question: "Quel est le programme parfait pour fêter ton anniversaire ?",
-    options: [
-      {
-        text: "Un date dans le resto de mon choix comme notre un an 🥂",
-        reaction: "Exactement ! Prépare ta plus belle tenue 😘",
-      },
-      {
-        text: "Une soirée coquine où je décide de tout 🔥",
-        reaction: "J’aime beaucoup cette réponse… validation immédiate ! 😈",
-      },
-      {
-        text: "Les deux à la suite, sans limite ! 👑",
-        reaction: "La meilleure réponse possible ! Tu mérites tout ❤️",
-      },
-    ],
-  },
-  {
-    question: "Qui est la plus belle femme du monde aujourd’hui ?",
-    options: [
-      {
-        text: "Henintsoa (moi, évidemment !) ✨",
-        reaction: "100% vrai, aujourd’hui et tous les autres jours 😍",
-      },
-      {
-        text: "La fille d’anniversaire qui lit cet écran 🎂",
-        reaction: "Ouiii, celle qui fait battre mon cœur ! 💓",
-      },
-    ],
-  },
-];
+const INITIAL_LOVE_NOTE = `Joyeux Anniversaire Piso ! 🎂✨\n\nChaque souvenir avec toi, qu'il soit plein de fous rires absurdes ou de regards tendres, est un trésor que je garde précieusement. Pioche dans tes bons cadeaux quand tu veux et fais-moi savoir lequel tu utilises en premier 😘\n\nÀ nous deux, pour encore plein d'années merveilleuses ❤️`;
 
 /**
- * Parcours de 4 Mini-Jeux d'Anniversaire pour débloquer les cartes cadeaux
+ * Configuration initiale des photos dans public/photos/
+ * Inclut : elle.jpeg et les 12 photos exactes du dossier public/photos/
  */
-const BirthdayMiniGames = ({
-  onCompleteAll,
-  quizQuestions,
-  onOpenCustomize,
+const INITIAL_PHOTOS = {
+  elle: {
+    id: "elle",
+    src: "/photos/elle.jpeg",
+    candidates: ["/photos/elle.jpeg", "/photos/elle.jpg", "/photos/elle.png"],
+    label: "Elle — La star du jour",
+    mood: "Éblouissante",
+    caption:
+      "La plus belle vue du monde, surtout quand tu souris comme ça ✨❤️",
+  },
+  gallery: [
+    {
+      id: "nous_special",
+      src: "/photos/nous_spécialjpeg",
+      candidates: [
+        "/photos/nous_spécialjpeg",
+        "/photos/nous_spécial.jpeg",
+        "/photos/nous_special.jpeg",
+      ],
+      tag: "Spécial",
+      title: "Notre moment spécial",
+      caption:
+        "Un instant suspendu rien qu’à nous deux, gravé à jamais dans mon cœur ✨💎",
+    },
+    {
+      id: "romantique",
+      src: "/photos/romantique.jpeg",
+      candidates: ["/photos/romantique.jpeg", "/photos/romantique.jpg"],
+      tag: "Romantique",
+      title: "Sous le même ciel",
+      caption:
+        "Douceur, regards complices et promesse de plein d’autres soirées à deux 🥂🌹",
+    },
+    {
+      id: "nous1",
+      src: "/photos/nous1.jpeg",
+      candidates: ["/photos/nous1.jpeg", "/photos/nous1.jpg"],
+      tag: "Souvenirs",
+      title: "Complicité #1",
+      caption: "Un instant volé qui vaut tout l’or du monde.",
+    },
+    {
+      id: "nous2",
+      src: "/photos/nous2.jpeg",
+      candidates: ["/photos/nous2.jpeg", "/photos/nous2.jpg"],
+      tag: "Souvenirs",
+      title: "Complicité #2",
+      caption: "Encore et toujours toi, mon préféré de tous les chapitres.",
+    },
+    {
+      id: "nous4",
+      src: "/photos/nous4.jpeg",
+      candidates: ["/photos/nous4.jpeg", "/photos/nous4.jpg"],
+      tag: "Souvenirs",
+      title: "Toujours ensemble",
+      caption:
+        "Peu importe l’endroit, tant que c’est avec toi tout devient magique ✨",
+    },
+    {
+      id: "nous5",
+      src: "/photos/nous5.jpeg",
+      candidates: ["/photos/nous5.jpeg", "/photos/nous5.jpg"],
+      tag: "Souvenirs",
+      title: "Nos petits instants",
+      caption:
+        "Ces petits moments simples du quotidien que j’aime plus que tout 💖",
+    },
+    {
+      id: "nous6",
+      src: "/photos/nous6.jpeg",
+      candidates: ["/photos/nous6.jpeg", "/photos/nous6.jpg"],
+      tag: "Romantique",
+      title: "Mon endroit préféré",
+      caption: "Là où je me sens toujours à ma place : tout contre toi ❤️",
+    },
+    {
+      id: "post1",
+      src: "/photos/post1.jpeg",
+      candidates: ["/photos/post1.jpeg", "/photos/post1.jpg"],
+      tag: "Souvenirs",
+      title: "Souvenir Post 1",
+      caption:
+        "Notre duo iconique, toujours prêt à immortaliser le moment 📸✨",
+    },
+    {
+      id: "post2",
+      src: "/photos/post2.jpeg",
+      candidates: ["/photos/post2.jpeg", "/photos/post2.jpg"],
+      tag: "Souvenirs",
+      title: "Souvenir Post 2",
+      caption: "La même complicité, le même sourire et encore plus d’amour 😘",
+    },
+    {
+      id: "notre_fous_rire",
+      src: "/photos/notre_fous_rire.jpeg",
+      candidates: [
+        "/photos/notre_fous_rire.jpeg",
+        "/photos/notre_fous_rire.jpg",
+      ],
+      tag: "Fou rire",
+      title: "Nos fous rires",
+      caption:
+        "Les fous rires à en avoir mal aux abdos — mon remède préféré ! 🤣💖",
+    },
+    {
+      id: "notre_fous_rire1",
+      src: "/photos/notre_fous_rire1.jpeg",
+      candidates: [
+        "/photos/notre_fous_rire1.jpeg",
+        "/photos/notre_fous_rire1.jpg",
+      ],
+      tag: "Fou rire",
+      title: "Fous rires #2",
+      caption:
+        "Quand un seul regard suffit pour qu’on parte en fou rire incontrôlable 😂",
+    },
+    {
+      id: "notre_fous_rire2",
+      src: "/photos/notre_fous_rire2.jpeg",
+      candidates: [
+        "/photos/notre_fous_rire2.jpeg",
+        "/photos/notre_fous_rire2.jpg",
+      ],
+      tag: "Fou rire",
+      title: "Fous rires #3",
+      caption:
+        "Impossible de rester sérieux plus de cinq secondes avec toi 😜🎉",
+    },
+  ],
+};
+
+/**
+ * Composant image robuste qui teste automatiquement les extensions alternatives
+ * et affiche un joli cadre de secours si le fichier local n'est pas encore présent.
+ */
+const SmartPhoto = ({
+  src,
+  candidates = [],
+  alt,
+  className = "",
+  fallbackEmoji = "💖",
+  fallbackText = "Photo à déposer dans public/photos/",
 }) => {
-  const [step, setStep] = useState(0); // 0: Accueil + Bougies, 1: Attrape-Cœurs, 2: Quiz & Bouton Fuyant, 3: Machine à Sous VIP
+  const candidateList = React.useMemo(() => {
+    const merged = [src, ...candidates].filter(Boolean);
+    return [...new Set(merged)];
+  }, [src, candidates]);
 
-  // --- État Mini-Jeu 1 : Souffler les bougies ---
+  const [attemptIndex, setAttemptIndex] = useState(0);
+  const [exhausted, setExhausted] = useState(false);
+
+  useEffect(() => {
+    setAttemptIndex(0);
+    setExhausted(false);
+  }, [src, candidates]);
+
+  const handleError = () => {
+    if (attemptIndex + 1 < candidateList.length) {
+      setAttemptIndex((prev) => prev + 1);
+    } else {
+      setExhausted(true);
+    }
+  };
+
+  if (exhausted || candidateList.length === 0) {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-rose-100 via-amber-50 to-pink-100 text-rose-700 p-4 text-center border border-dashed border-rose-300 ${className}`}
+      >
+        <span className="text-3xl mb-1.5 select-none">{fallbackEmoji}</span>
+        <span className="text-xs font-bold text-gray-800">{alt}</span>
+        <span className="text-[11px] text-rose-600/80 mt-0.5">
+          {fallbackText}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={candidateList[attemptIndex]}
+      alt={alt}
+      onError={handleError}
+      className={className}
+    />
+  );
+};
+
+/**
+ * Écran d'accueil : Uniquement le gâteau d'anniversaire où Henintsoa souffle les bougies
+ */
+const BirthdayCandleScreen = ({
+  onCompleteWish,
+  onOpenCustomize,
+  ellePhoto,
+}) => {
   const [candles, setCandles] = useState([true, true, true, true, true]);
-  const [wishMade, setWishMade] = useState(false);
+  const [wishText, setWishText] = useState("");
+  const [wishBlown, setWishBlown] = useState(false);
 
-  // --- État Mini-Jeu 2 : Attrape 8 cœurs volants ---
-  const [caughtHearts, setCaughtHearts] = useState(0);
-  const [floatingTargets, setFloatingTargets] = useState([]);
-  const [bombMessage, setBombMessage] = useState("");
-
-  // --- État Mini-Jeu 3 : Quiz & Bouton "Non" qui s'enfuit ---
-  const [quizIdx, setQuizIdx] = useState(0);
-  const [quizFeedback, setQuizFeedback] = useState("");
-  const [runawayPos, setRunawayPos] = useState({ x: 0, y: 0 });
-  const [runawayCount, setRunawayCount] = useState(0);
-
-  // --- État Mini-Jeu 4 : Machine à sous VIP d'anniversaire ---
-  const [slots, setSlots] = useState(["🎂", "❤️", "🔥"]);
-  const [isSpinning, setIsSpinning] = useState(false);
-  const [spinCount, setSpinCount] = useState(0);
-  const [jackpotWon, setJackpotWon] = useState(false);
-
-  // Logique Mini-Jeu 1 : Éteindre une bougie
   const blowCandle = (index) => {
     if (!candles[index]) return;
     const updated = [...candles];
@@ -194,466 +325,409 @@ const BirthdayMiniGames = ({
     setCandles(updated);
 
     if (updated.every((lit) => !lit)) {
-      setWishMade(true);
+      setWishBlown(true);
     }
   };
 
-  // Logique Mini-Jeu 2 : Génération périodique de cœurs et pièges taquins
-  useEffect(() => {
-    if (step !== 1) return;
-
-    const spawnItem = () => {
-      const isTease = Math.random() < 0.25;
-      const newItem = {
-        id: Date.now() + Math.random(),
-        left: 10 + Math.random() * 76,
-        top: 12 + Math.random() * 68,
-        emoji: isTease
-          ? "🥦"
-          : ["💖", "💋", "💘", "🎂", "🌹"][Math.floor(Math.random() * 5)],
-        isTease,
-      };
-      setFloatingTargets((prev) => [...prev.slice(-6), newItem]);
-    };
-
-    spawnItem();
-    const interval = setInterval(spawnItem, 850);
-    return () => clearInterval(interval);
-  }, [step]);
-
-  const handleTapTarget = (item) => {
-    setFloatingTargets((prev) => prev.filter((t) => t.id !== item.id));
-    if (item.isTease) {
-      setBombMessage(
-        "Beurk un brocoli ! Attrape plutôt les cœurs et les bisous 😘",
-      );
-      setTimeout(() => setBombMessage(""), 1800);
-      return;
-    }
-    setCaughtHearts((prev) => {
-      const next = prev + 1;
-      if (next >= 8) {
-        setTimeout(() => setStep(2), 500);
-      }
-      return next;
-    });
+  const blowAllAtOnce = () => {
+    setCandles([false, false, false, false, false]);
+    setWishBlown(true);
   };
 
-  // Logique Mini-Jeu 3 : Bouton fuyant & Quiz
-  const moveRunawayButton = () => {
-    const randomX = (Math.random() - 0.5) * 180;
-    const randomY = (Math.random() - 0.5) * 90;
-    setRunawayPos({ x: randomX, y: randomY });
-    setRunawayCount((c) => c + 1);
-  };
-
-  const handleQuizOption = (reaction) => {
-    setQuizFeedback(reaction);
-    setTimeout(() => {
-      setQuizFeedback("");
-      if (quizIdx + 1 < quizQuestions.length) {
-        setQuizIdx(quizIdx + 1);
-      } else {
-        setStep(3);
-      }
-    }, 1300);
-  };
-
-  // Logique Mini-Jeu 4 : Lancer la machine à sous
-  const handleSpinSlots = () => {
-    if (isSpinning || jackpotWon) return;
-    setIsSpinning(true);
-    const symbols = ["🎂", "🔥", "💋", "👑", "🥂", "💎"];
-    let ticks = 0;
-
-    const spinTimer = setInterval(() => {
-      ticks++;
-      setSlots([
-        symbols[Math.floor(Math.random() * symbols.length)],
-        symbols[Math.floor(Math.random() * symbols.length)],
-        symbols[Math.floor(Math.random() * symbols.length)],
-      ]);
-
-      if (ticks >= 14) {
-        clearInterval(spinTimer);
-        setIsSpinning(false);
-        const nextSpin = spinCount + 1;
-        setSpinCount(nextSpin);
-
-        // Jackpot garanti au 2ème essai (ou dès le 1er avec 50% de chance)
-        if (nextSpin >= 2 || Math.random() > 0.5) {
-          setSlots(["👑", "🎂", "🔥"]);
-          setJackpotWon(true);
-        }
-      }
-    }, 85);
-  };
-
-  const gamesMeta = [
-    { label: "1. Bougies", icon: "🕯️" },
-    { label: "2. Cœurs", icon: "💘" },
-    { label: "3. Quiz", icon: "🧠" },
-    { label: "4. Jackpot", icon: "🎰" },
-  ];
+  const litCount = candles.filter(Boolean).length;
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
-      {/* Ballons et confettis festifs en arrière-plan */}
+      {/* Décor doux crème, rose et doré */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <span className="absolute top-8 left-[6%] text-4xl opacity-40 animate-float">
-          🎈
-        </span>
-        <span
-          className="absolute top-16 right-[8%] text-4xl opacity-40 animate-float"
-          style={{ animationDelay: "0.8s" }}
-        >
+        <span className="absolute top-10 left-[8%] text-3xl opacity-35 animate-float">
           🎂
         </span>
         <span
-          className="absolute bottom-14 left-[10%] text-4xl opacity-35 animate-float"
-          style={{ animationDelay: "1.4s" }}
-        >
-          🎉
-        </span>
-        <span
-          className="absolute bottom-20 right-[10%] text-4xl opacity-35 animate-float"
-          style={{ animationDelay: "0.4s" }}
-        >
-          💖
-        </span>
-        <span
-          className="absolute top-1/2 left-[4%] text-3xl opacity-25 animate-float"
-          style={{ animationDelay: "1.9s" }}
+          className="absolute top-16 right-[10%] text-3xl opacity-35 animate-float"
+          style={{ animationDelay: "0.9s" }}
         >
           ✨
         </span>
         <span
-          className="absolute top-1/3 right-[5%] text-3xl opacity-25 animate-float"
-          style={{ animationDelay: "1.1s" }}
+          className="absolute bottom-14 left-[12%] text-3xl opacity-30 animate-float"
+          style={{ animationDelay: "1.5s" }}
+        >
+          💖
+        </span>
+        <span
+          className="absolute bottom-16 right-[12%] text-3xl opacity-30 animate-float"
+          style={{ animationDelay: "0.5s" }}
         >
           🥂
         </span>
       </div>
 
-      {/* Barre supérieure discrète : Personnaliser ou Passer les jeux */}
+      {/* Barre supérieure : Personnaliser ou Passer directement */}
       <div className="w-full max-w-xl flex items-center justify-between mb-3 px-1 z-10">
         <button
+          type="button"
           onClick={onOpenCustomize}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700/80 hover:text-rose-700 bg-white/75 backdrop-blur-sm px-3 py-1.5 rounded-full border border-rose-200/70 shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800 hover:text-rose-950 bg-[#FFFDF9]/90 px-3.5 py-1.5 rounded-full border border-amber-200/80 shadow-sm cursor-pointer transition-colors"
         >
-          <Settings className="w-3.5 h-3.5" />
+          <Settings className="w-3.5 h-3.5 text-amber-600" />
           <span>Personnaliser</span>
         </button>
 
         <button
-          onClick={onCompleteAll}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-rose-600 bg-white/75 backdrop-blur-sm px-3 py-1.5 rounded-full border border-gray-200/70 shadow-sm cursor-pointer"
-          title="Accéder directement aux cartes cadeaux"
+          type="button"
+          onClick={onCompleteWish}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-gray-600 hover:text-rose-700 bg-[#FFFDF9]/90 px-3.5 py-1.5 rounded-full border border-rose-200/70 shadow-sm cursor-pointer transition-colors"
         >
-          <span>Passer aux cadeaux</span>
+          <span>Voir mes cartes</span>
           <FastForward className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* Carte principale d'anniversaire & mini-jeux */}
-      <div className="max-w-xl w-full bg-white/95 backdrop-blur-md rounded-[2rem] p-6 sm:p-9 text-center shadow-2xl border-2 border-rose-200/90 relative z-10">
-        {/* Badge Joyeux Anniversaire */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-100 via-pink-100 to-amber-100 text-rose-700 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-3 border border-rose-200">
-          <PartyPopper className="w-4 h-4 text-amber-500" />
-          <span>Joyeux Anniversaire Henintsoa !</span>
-          <Cake className="w-4 h-4 text-rose-500" />
+      {/* Carte d'anniversaire & gâteau */}
+      <div className="max-w-xl w-full bg-[#FFFDF9]/95 backdrop-blur-md rounded-[2rem] p-6 sm:p-9 text-center shadow-2xl border-2 border-amber-200/80 relative z-10">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-100 via-amber-50 to-rose-100 text-rose-800 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-3 border border-amber-200">
+          <PartyPopper className="w-4 h-4 text-amber-600" />
+          <span>Joyeux Anniversaire Henintsoa</span>
+          <Cake className="w-4 h-4 text-rose-600" />
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
-          Bon Anniversaire{" "}
-          <span className="bg-gradient-to-r from-rose-600 via-red-500 to-amber-500 bg-clip-text text-transparent">
-            mon amour
-          </span>{" "}
-          🎂💖
-        </h1>
-
-        <p className="text-xs sm:text-sm text-gray-600 mb-5 max-w-md mx-auto">
-          Avant d’ouvrir ton coffret rempli de bons romantiques et coquins,
-          réussis ces{" "}
-          <span className="font-bold text-rose-600">
-            4 mini-défis d’anniversaire
-          </span>{" "}
-          !
-        </p>
-
-        {/* Barre de progression des 4 mini-jeux */}
-        <div className="grid grid-cols-4 gap-2 mb-6">
-          {gamesMeta.map((g, i) => {
-            const isDone = i < step;
-            const isCurrent = i === step;
-            return (
-              <div
-                key={g.label}
-                className={`py-2 px-1.5 rounded-xl border text-center transition-all ${
-                  isDone
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                    : isCurrent
-                      ? "bg-rose-50 border-rose-400 text-rose-700 shadow-sm scale-[1.03]"
-                      : "bg-gray-50 border-gray-200 text-gray-400"
-                }`}
-              >
-                <div className="text-base leading-none mb-1">
-                  {isDone ? "✅" : g.icon}
-                </div>
-                <div className="text-[10px] sm:text-xs font-bold truncate">
-                  {g.label}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* =======================================================
-            MINI-JEU 1 : SOUFFLE TES BOUGIES D'ANNIVERSAIRE
-           ======================================================= */}
-        {step === 0 && (
-          <div className="bg-gradient-to-b from-rose-50/80 to-amber-50/70 rounded-2xl p-5 sm:p-6 border border-rose-100">
-            <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 mb-1">
-              Défi 1 : Fais un vœu & souffle tes bougies ! 🕯️
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 mb-5">
-              Touche chaque flamme pour souffler toutes les bougies de ton
-              gâteau d’anniversaire.
+        {/* Petit aperçu rond d'elle si disponible */}
+        <div className="flex items-center justify-center gap-3 mb-3">
+          <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-amber-400 shadow-md shrink-0">
+            <SmartPhoto
+              src={ellePhoto.src}
+              candidates={ellePhoto.candidates}
+              alt="Henintsoa"
+              className="w-full h-full object-cover"
+              fallbackEmoji="👸🏽"
+              fallbackText="elle.jpeg"
+            />
+          </div>
+          <div className="text-left">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight leading-tight">
+              Joyeux Anniversaire{" "}
+              <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 bg-clip-text text-transparent">
+                Henintsoa
+              </span>{" "}
+              🎂
+            </h1>
+            <p className="text-xs text-gray-500">
+              Fais un vœu et souffle les bougies
             </p>
+          </div>
+        </div>
 
-            {/* Gâteau d'anniversaire interactif */}
-            <div className="relative max-w-xs mx-auto pt-6 pb-2">
-              {/* Rangée des 5 bougies */}
-              <div className="flex justify-center items-end gap-4 sm:gap-5 mb-1">
-                {candles.map((isLit, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => blowCandle(idx)}
-                    className="group flex flex-col items-center focus:outline-none cursor-pointer p-1"
-                    aria-label={`Souffler la bougie ${idx + 1}`}
-                  >
-                    {/* Flamme animée ou fumée */}
-                    <div className="h-8 flex items-center justify-center">
-                      {isLit ? (
-                        <span className="text-2xl animate-bounce group-hover:scale-125 transition-transform select-none">
-                          🔥
-                        </span>
-                      ) : (
-                        <span className="text-lg opacity-60 select-none">
-                          💨
-                        </span>
-                      )}
-                    </div>
-                    {/* Corps de la bougie */}
-                    <div
-                      className={`w-3.5 h-10 rounded-t-sm shadow-inner transition-colors ${
-                        idx % 2 === 0
-                          ? "bg-gradient-to-b from-rose-400 to-rose-600"
-                          : "bg-gradient-to-b from-amber-300 to-amber-500"
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
+        {/* Zone vœu + gâteau */}
+        <div className="bg-gradient-to-b from-rose-50/70 via-[#FFFDF9] to-amber-50/70 rounded-2xl p-5 sm:p-6 border border-amber-200/70 mt-4">
+          <div className="mb-4 max-w-sm mx-auto">
+            <label
+              htmlFor="birthday-wish-input"
+              className="block text-xs font-bold text-rose-800 uppercase tracking-wider mb-1.5"
+            >
+              Ton vœu secret d’anniversaire ✨
+            </label>
+            <input
+              id="birthday-wish-input"
+              type="text"
+              value={wishText}
+              onChange={(e) => setWishText(e.target.value)}
+              placeholder="Écris ton vœu dans ta tête ou ici..."
+              className="w-full px-3.5 py-2 rounded-xl bg-white border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-none text-xs sm:text-sm text-center text-gray-700"
+            />
+          </div>
 
-              {/* Étages du gâteau */}
-              <div className="w-52 h-10 mx-auto bg-gradient-to-r from-pink-300 via-rose-200 to-pink-300 rounded-t-2xl border-b-4 border-rose-400 flex items-center justify-center shadow-sm">
-                <span className="text-xs font-extrabold text-rose-800 tracking-wider">
-                  ✨ HENINTSOA ✨
-                </span>
-              </div>
-              <div className="w-64 h-12 mx-auto bg-gradient-to-r from-rose-500 via-red-500 to-rose-500 rounded-t-xl rounded-b-2xl shadow-md flex items-center justify-around px-4">
-                <span>🍓</span>
-                <span>💖</span>
-                <span>🍓</span>
-              </div>
+          <p className="text-xs sm:text-sm text-gray-600 mb-4">
+            Clique ou touche chaque flamme pour souffler les bougies !
+          </p>
+
+          {/* Gâteau interactif */}
+          <div className="relative max-w-xs mx-auto pt-4 pb-2">
+            <div className="flex justify-center items-end gap-4 sm:gap-5 mb-1">
+              {candles.map((isLit, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => blowCandle(idx)}
+                  className="group flex flex-col items-center focus:outline-none cursor-pointer p-1"
+                  aria-label={`Souffler la bougie ${idx + 1}`}
+                >
+                  <div className="h-8 flex items-center justify-center">
+                    {isLit ? (
+                      <span className="text-2xl animate-bounce group-hover:scale-125 transition-transform select-none">
+                        🔥
+                      </span>
+                    ) : (
+                      <span className="text-lg opacity-65 select-none">💨</span>
+                    )}
+                  </div>
+                  <div
+                    className={`w-3.5 h-10 rounded-t-sm shadow-inner transition-colors ${
+                      idx % 2 === 0
+                        ? "bg-gradient-to-b from-rose-400 to-rose-600"
+                        : "bg-gradient-to-b from-amber-300 to-amber-500"
+                    }`}
+                  />
+                </button>
+              ))}
             </div>
 
-            {wishMade ? (
-              <div className="mt-5 animate-fadeIn">
-                <p className="text-sm font-bold text-emerald-700 mb-3">
-                  🎉 Vœu enregistré ! Que tous tes désirs se réalisent cette
-                  année !
-                </p>
-                <button
-                  onClick={() => setStep(1)}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold text-sm shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Passer au Défi 2</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <p className="text-xs font-semibold text-rose-500 mt-4">
-                Il reste {candles.filter(Boolean).length} bougie(s) allumée(s) !
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* =======================================================
-            MINI-JEU 2 : ATTRAPE LES CŒURS VOLANTS
-           ======================================================= */}
-        {step === 1 && (
-          <div className="bg-gradient-to-b from-pink-50 to-rose-50 rounded-2xl p-5 border border-rose-200">
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-base sm:text-lg font-extrabold text-gray-900">
-                Défi 2 : Attrape 8 cœurs & bisous ! 💘
-              </h2>
-              <span className="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">
-                {caughtHearts} / 8
+            {/* Étages du gâteau */}
+            <div className="w-52 h-10 mx-auto bg-gradient-to-r from-pink-200 via-amber-100 to-pink-200 rounded-t-2xl border-b-4 border-rose-300 flex items-center justify-center shadow-sm">
+              <span className="text-xs font-extrabold text-rose-800 tracking-wider">
+                ✨ HENINTSOA ✨
               </span>
             </div>
-            <p className="text-xs text-gray-600 mb-3">
-              Touche vite les cœurs qui apparaissent (évite les brocolis 🥦) !
-            </p>
-
-            {bombMessage && (
-              <div className="text-xs font-bold text-amber-800 bg-amber-100 py-1.5 px-3 rounded-lg mb-2">
-                {bombMessage}
-              </div>
-            )}
-
-            {/* Arène interactive */}
-            <div className="relative w-full h-56 bg-white rounded-2xl border-2 border-dashed border-rose-200 overflow-hidden select-none">
-              {floatingTargets.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleTapTarget(item)}
-                  style={{ left: `${item.left}%`, top: `${item.top}%` }}
-                  className="absolute text-3xl sm:text-4xl transform -translate-x-1/2 -translate-y-1/2 hover:scale-125 active:scale-90 transition-transform animate-bounce cursor-pointer p-2"
-                >
-                  {item.emoji}
-                </button>
-              ))}
-              {floatingTargets.length === 0 && (
-                <div className="h-full flex items-center justify-center text-xs text-gray-400">
-                  Prépare tes doigts…
-                </div>
-              )}
+            <div className="w-64 h-12 mx-auto bg-gradient-to-r from-rose-500 via-pink-600 to-amber-500 rounded-t-xl rounded-b-2xl shadow-md flex items-center justify-around px-4 text-white">
+              <span>🍓</span>
+              <span>💖</span>
+              <span>🍓</span>
             </div>
           </div>
-        )}
 
-        {/* =======================================================
-            MINI-JEU 3 : QUIZ DE NOUS DEUX + BOUTON FUYANT
-           ======================================================= */}
-        {step === 2 && (
-          <div className="bg-gradient-to-b from-amber-50/80 to-rose-50/80 rounded-2xl p-5 sm:p-6 border border-amber-200">
-            <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full mb-2">
-              Défi 3 : Le Quiz de Nous Deux ({quizIdx + 1}/
-              {quizQuestions.length})
-            </span>
-
-            <h2 className="text-lg font-extrabold text-gray-900 mb-4">
-              {quizQuestions[quizIdx]?.question}
-            </h2>
-
-            {quizFeedback ? (
-              <div className="py-6 px-4 bg-white rounded-2xl border border-rose-200 shadow-sm animate-fadeIn">
-                <p className="text-base font-bold text-rose-600">
-                  {quizFeedback}
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-2.5 text-left">
-                {quizQuestions[quizIdx]?.options.map((opt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleQuizOption(opt.reaction)}
-                    className="w-full p-3.5 rounded-xl bg-white border-2 border-rose-100 hover:border-rose-500 hover:bg-rose-50 text-sm font-semibold text-gray-800 transition-all flex items-center justify-between gap-2 cursor-pointer"
-                  >
-                    <span>{opt.text}</span>
-                    <Heart className="w-4 h-4 text-rose-400 shrink-0" />
-                  </button>
-                ))}
-
-                {/* Bouton piège taquin qui s'enfuit quand on essaie de le toucher */}
-                <div className="pt-3 flex justify-center relative h-12">
-                  <button
-                    type="button"
-                    onMouseEnter={moveRunawayButton}
-                    onClick={moveRunawayButton}
-                    style={{
-                      transform: `translate(${runawayPos.x}px, ${runawayPos.y}px)`,
-                    }}
-                    className="px-4 py-2 rounded-xl bg-gray-200 text-gray-500 text-xs font-semibold transition-transform duration-200 cursor-pointer select-none"
-                  >
-                    {runawayCount === 0
-                      ? "Je ne veux pas de cadeaux 🙈"
-                      : runawayCount < 3
-                        ? "Raté ! Trop lente 😜"
-                        : "Impossible de cliquer ici 😂"}
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* =======================================================
-            MINI-JEU 4 : MACHINE À SOUS VIP D'ANNIVERSAIRE
-           ======================================================= */}
-        {step === 3 && (
-          <div className="bg-gradient-to-br from-rose-900 via-red-900 to-amber-900 text-white rounded-2xl p-6 border-2 border-amber-400/60 shadow-xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-2">
-              <Trophy className="w-4 h-4" />
-              <span>Dernier Défi : Le Jackpot VIP</span>
-            </span>
-
-            <h2 className="text-xl font-extrabold mb-2">
-              Lance la Roue d’Anniversaire ! 🎰🔥
-            </h2>
-            <p className="text-xs text-rose-100 mb-5">
-              Aligne les symboles porte-bonheur pour déverrouiller ton coffret
-              de cartes à gratter !
-            </p>
-
-            {/* Rouleaux de la machine à sous */}
-            <div className="flex justify-center gap-3 sm:gap-4 mb-6">
-              {slots.map((symbol, idx) => (
-                <div
-                  key={idx}
-                  className="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl bg-white text-4xl sm:text-5xl flex items-center justify-center shadow-inner border-4 border-amber-400 select-none"
-                >
-                  <span className={isSpinning ? "animate-pulse" : ""}>
-                    {symbol}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {!jackpotWon ? (
+          {!wishBlown ? (
+            <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <span className="text-xs font-semibold text-rose-600">
+                {litCount} bougie{litCount > 1 ? "s" : ""} encore allumée
+                {litCount > 1 ? "s" : ""}
+              </span>
               <button
                 type="button"
-                onClick={handleSpinSlots}
-                disabled={isSpinning}
-                className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-rose-500 text-gray-950 font-extrabold text-sm sm:text-base shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer disabled:opacity-60"
+                onClick={blowAllAtOnce}
+                className="text-xs font-bold text-amber-700 hover:text-amber-900 underline underline-offset-2 cursor-pointer"
               >
-                {isSpinning ? "Ça tourne… 🍀" : "Tirer le levier ! 🎰"}
+                Tout souffler d’un coup 💨
               </button>
-            ) : (
-              <div className="animate-fadeIn">
-                <p className="text-sm sm:text-base font-extrabold text-amber-300 mb-4">
-                  🎉 JACKPOT ROYAL ! Tous tes cadeaux sont débloqués ! 🎉
-                </p>
-                <button
-                  type="button"
-                  onClick={onCompleteAll}
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-extrabold text-base shadow-2xl animate-glow hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Gift className="w-5 h-5" />
-                  <span>Ouvrir mes cartes cadeaux ! 🎁</span>
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+            </div>
+          ) : (
+            <div className="mt-5 animate-fadeIn">
+              <p className="text-sm font-bold text-emerald-700 mb-3">
+                🎉 Vœu soufflé ! Que tous tes rêves se réalisent, ma chère
+                Henintsoa !
+              </p>
+              <button
+                type="button"
+                onClick={onCompleteWish}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-600 to-amber-500 text-white font-extrabold text-sm sm:text-base shadow-xl animate-glow hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Gift className="w-5 h-5" />
+                <span>Découvrir mon petit mot & mes cadeaux 🎁</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
+  );
+};
+
+/**
+ * Carte dédiée : Petit mot pour elle avec /photos/elle.jpeg
+ */
+const PetitMotCard = ({ ellePhoto, petitMot, onEdit }) => {
+  return (
+    <section className="bg-[#FFFDF9] rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-amber-200/80 mb-8">
+      <div className="flex items-center justify-between gap-2 mb-5">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold uppercase tracking-wider">
+          <MessageCircleHeart className="w-4 h-4" />
+          <span>Petit mot pour toi</span>
+        </div>
+        <button
+          type="button"
+          onClick={onEdit}
+          className="p-2 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+          title="Modifier le petit mot ou la photo"
+        >
+          <Edit3 className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        {/* Photo d'elle (/photos/elle.jpeg) */}
+        <div className="md:col-span-5 flex flex-col items-center">
+          <div className="bg-white p-3 pb-5 rounded-2xl shadow-lg border border-amber-200/80 rotate-[-1.5deg] hover:rotate-0 transition-transform max-w-[270px] w-full">
+            <div className="aspect-[4/5] w-full rounded-xl overflow-hidden bg-rose-50">
+              <SmartPhoto
+                src={ellePhoto.src}
+                candidates={ellePhoto.candidates}
+                alt="Henintsoa"
+                className="w-full h-full object-cover"
+                fallbackEmoji="👑"
+                fallbackText="Ajoute elle.jpeg dans public/photos/"
+              />
+            </div>
+            <div className="mt-3 text-center">
+              <p className="text-xs font-extrabold text-rose-700 uppercase tracking-wide">
+                {ellePhoto.label}
+              </p>
+              <p className="text-xs text-gray-600 italic mt-0.5">
+                {ellePhoto.caption}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Petit mot doux et taquin */}
+        <div className="md:col-span-7">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+            Pour toi, ma merveilleuse Henintsoa 💖
+          </h2>
+          <div className="bg-gradient-to-br from-rose-50/80 via-[#FFFDF9] to-amber-50/80 border border-rose-200/70 rounded-2xl p-5 sm:p-6 text-gray-700 text-sm sm:text-base leading-relaxed whitespace-pre-line shadow-inner">
+            {petitMot}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/**
+ * Carte dédiée : Nous, nos fous rires & nos moments romantiques
+ * Présente les 12 photos du dossier public/photos/ sous forme de petites cartes Polaroid
+ */
+const NousMomentsCard = ({ galleryPhotos, onEdit }) => {
+  const [selectedFilter, setSelectedFilter] = useState("Tous");
+
+  const visiblePhotos =
+    selectedFilter === "Tous"
+      ? galleryPhotos
+      : galleryPhotos.filter((item) => item.tag === selectedFilter);
+
+  const getTagBadgeConfig = (tag) => {
+    switch (tag) {
+      case "Spécial":
+        return {
+          badgeClass: "bg-gradient-to-r from-amber-500 to-rose-500 text-white",
+          borderClass: "border-amber-300",
+          label: "💎 Spécial",
+          fallbackEmoji: "💎",
+        };
+      case "Romantique":
+        return {
+          badgeClass: "bg-rose-500/95 text-white",
+          borderClass: "border-rose-200/90",
+          label: "🌹 Romantique",
+          fallbackEmoji: "🌹",
+        };
+      case "Fou rire":
+        return {
+          badgeClass: "bg-amber-400/95 text-gray-900",
+          borderClass: "border-amber-200/90",
+          label: "😂 Fou rire",
+          fallbackEmoji: "😂",
+        };
+      case "Souvenirs":
+      default:
+        return {
+          badgeClass: "bg-pink-100/95 text-pink-800 border border-pink-200",
+          borderClass: "border-pink-200/90",
+          label: "📸 Souvenirs",
+          fallbackEmoji: "📸",
+        };
+    }
+  };
+
+  return (
+    <section className="bg-[#FFFDF9] rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-rose-200/80 mb-10">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+            <Camera className="w-4 h-4" />
+            <span>Souvenirs à deux</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+            Nous, nos fous rires & nos moments romantiques 💕
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-600 mt-1">
+            Entre nos éclats de rire et nos instants tout doux, chaque photo
+            raconte notre histoire.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
+          <div className="inline-flex flex-wrap bg-rose-50 p-1 rounded-2xl sm:rounded-full border border-rose-200/70 text-xs font-bold gap-1">
+            {[
+              { id: "Tous", label: `Tout (${galleryPhotos.length})` },
+              { id: "Spécial", label: "Spécial 💎" },
+              { id: "Romantique", label: "Romantique 🌹" },
+              { id: "Souvenirs", label: "Souvenirs 📸" },
+              { id: "Fou rire", label: "Fous rires 😂" },
+            ].map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={() => setSelectedFilter(pill.id)}
+                className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                  selectedFilter === pill.id
+                    ? "bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-sm"
+                    : "text-gray-600 hover:text-rose-700"
+                }`}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={onEdit}
+            className="p-2 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+            title="Modifier les légendes ou photos"
+          >
+            <Edit3 className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Grille des 12 petites cartes Polaroid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {visiblePhotos.map((photo, index) => {
+          const cfg = getTagBadgeConfig(photo.tag);
+          const isFunny = photo.tag === "Fou rire";
+          const isSpecial = photo.tag === "Spécial";
+          return (
+            <article
+              key={photo.id}
+              className={`group bg-white rounded-2xl p-3 pb-4 border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
+                cfg.borderClass
+              } ${index % 2 === 0 ? "hover:-rotate-1" : "hover:rotate-1"}`}
+            >
+              <div>
+                <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-rose-50 mb-3 shadow-inner">
+                  <SmartPhoto
+                    src={photo.src}
+                    candidates={photo.candidates}
+                    alt={photo.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    fallbackEmoji={cfg.fallbackEmoji}
+                    fallbackText={`${photo.src.replace("/photos/", "")} dans public/photos/`}
+                  />
+                  <span
+                    className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold shadow-sm ${cfg.badgeClass}`}
+                  >
+                    {cfg.label}
+                  </span>
+                </div>
+
+                <h3 className="text-sm font-extrabold text-gray-900 mb-1 flex items-center gap-1.5">
+                  {isFunny ? (
+                    <Laugh className="w-4 h-4 text-amber-500 shrink-0" />
+                  ) : isSpecial ? (
+                    <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                  ) : (
+                    <Heart className="w-4 h-4 text-rose-500 fill-rose-500 shrink-0" />
+                  )}
+                  <span>{photo.title}</span>
+                </h3>
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  {photo.caption}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
 };
 
@@ -666,7 +740,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
   const [isDrawing, setIsDrawing] = useState(false);
   const [scratchPercent, setScratchPercent] = useState(0);
 
-  // Initialisation du calque doré/rosé à gratter sur le canvas
   const initCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -680,7 +753,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
 
-    // Dégradé métallique doré / rose gold
     const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
     gradient.addColorStop(0, "#f43f5e");
     gradient.addColorStop(0.5, "#fb7185");
@@ -689,8 +761,7 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, rect.width, rect.height);
 
-    // Motifs décoratifs subtils sur le calque à gratter
-    ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
     for (let i = 0; i < 18; i++) {
       ctx.beginPath();
       ctx.arc(
@@ -703,7 +774,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
       ctx.fill();
     }
 
-    // Texte indicatif
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 15px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
@@ -714,7 +784,7 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
       rect.height / 2 - 10,
     );
     ctx.font = "12px system-ui, -apple-system, sans-serif";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
     ctx.fillText(
       "(Frotte avec ton doigt ou la souris)",
       rect.width / 2,
@@ -728,7 +798,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
     return () => window.removeEventListener("resize", initCanvas);
   }, [initCanvas]);
 
-  // Calcul du pourcentage gratté
   const checkScratchProgress = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -738,7 +807,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
     let transparentPixels = 0;
     const totalPixels = pixels.length / 4;
 
-    // Échantillonnage tous les 16 pixels pour la fluidité
     for (let i = 3; i < pixels.length; i += 64) {
       if (pixels[i] === 0) {
         transparentPixels++;
@@ -757,7 +825,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
     }
   };
 
-  // Effacer la zone sous le curseur ou le doigt
   const scratchAt = (clientX, clientY) => {
     const canvas = canvasRef.current;
     if (!canvas || coupon.scratched || coupon.locked) return;
@@ -817,11 +884,10 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
   return (
     <div
       ref={containerRef}
-      className={`relative rounded-2xl border-2 ${coupon.borderLight} bg-white shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl flex flex-col justify-between min-h-[250px]`}
+      className={`relative rounded-2xl border-2 ${coupon.borderLight} bg-[#FFFDF9] shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl flex flex-col justify-between min-h-[250px]`}
     >
-      {/* Contenu révélé du bon */}
       <div
-        className={`p-5 flex-1 flex flex-col justify-between ${coupon.bgLight}/40`}
+        className={`p-5 flex-1 flex flex-col justify-between ${coupon.bgLight}/45`}
       >
         <div>
           <div className="flex items-center justify-between gap-2 mb-3">
@@ -849,7 +915,7 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
           </p>
         </div>
 
-        <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+        <div className="mt-5 pt-3 border-t border-amber-100 flex items-center justify-between gap-2">
           {coupon.claimed ? (
             <div className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-sm flex items-center justify-center gap-2">
               <Check className="w-4 h-4 stroke-[2.5]" />
@@ -857,6 +923,7 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
             </div>
           ) : (
             <button
+              type="button"
               onClick={() => onClaim(coupon)}
               className={`w-full py-2.5 px-4 rounded-xl bg-gradient-to-r ${coupon.color} text-white font-semibold text-sm shadow-md hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer`}
             >
@@ -867,7 +934,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
         </div>
       </div>
 
-      {/* État Verrouillé (Mini-défi requis) */}
       {coupon.locked && (
         <div className="absolute inset-0 z-20 bg-gradient-to-br from-rose-950/95 via-pink-900/95 to-amber-900/95 backdrop-blur-sm p-6 flex flex-col items-center justify-center text-center text-white">
           <div className="w-14 h-14 rounded-full bg-white/15 border border-white/25 flex items-center justify-center mb-3 animate-pulse">
@@ -882,6 +948,7 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
             !
           </p>
           <button
+            type="button"
             onClick={onUnlockRequest}
             className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 text-white font-bold text-sm shadow-lg hover:scale-105 active:scale-95 transition-transform flex items-center gap-2 cursor-pointer"
           >
@@ -891,7 +958,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
         </div>
       )}
 
-      {/* Couche Canvas à gratter */}
       {!coupon.locked && !coupon.scratched && (
         <div className="absolute inset-0 z-10 select-none touch-none">
           <canvas
@@ -905,7 +971,6 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
             onTouchEnd={handleMouseUp}
             className="w-full h-full cursor-crosshair block"
           />
-          {/* Bouton discret d'aide si l'utilisateur préfère cliquer */}
           <button
             type="button"
             onClick={() => onReveal(coupon.id)}
@@ -921,7 +986,7 @@ const ScratchCard = ({ coupon, onReveal, onClaim, onUnlockRequest }) => {
 };
 
 /**
- * Explosion de cœurs et confettis lors de la validation d'un bon
+ * Pluie de cœurs lors de la validation d'un bon
  */
 const CelebrationOverlay = ({ activeCoupon, onClose }) => {
   if (!activeCoupon) return null;
@@ -937,7 +1002,6 @@ const CelebrationOverlay = ({ activeCoupon, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      {/* Pluie de cœurs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         {particles.map((p) => (
           <span
@@ -955,8 +1019,7 @@ const CelebrationOverlay = ({ activeCoupon, onClose }) => {
         ))}
       </div>
 
-      {/* Carte de confirmation */}
-      <div className="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-rose-200 transform transition-all">
+      <div className="relative bg-[#FFFDF9] rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-amber-200">
         <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center text-4xl shadow-lg animate-bounce">
           {activeCoupon.emoji}
         </div>
@@ -978,14 +1041,13 @@ const CelebrationOverlay = ({ activeCoupon, onClose }) => {
           (ou ce soir 😉). Aucun remboursement ni annulation possible !
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            onClick={onClose}
-            className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold shadow-md hover:opacity-95 transition-all cursor-pointer"
-          >
-            Trop hâte ! ❤️
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold shadow-md hover:opacity-95 transition-all cursor-pointer"
+        >
+          Trop hâte ! ❤️
+        </button>
       </div>
     </div>
   );
@@ -1022,8 +1084,9 @@ const LoveChallengeModal = ({ isOpen, onClose, onSuccess }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-      <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-rose-200 relative">
+      <div className="bg-[#FFFDF9] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-amber-200 relative">
         <button
+          type="button"
           onClick={onClose}
           className="absolute top-4 right-4 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 cursor-pointer"
           aria-label="Fermer"
@@ -1044,7 +1107,6 @@ const LoveChallengeModal = ({ isOpen, onClose, onSuccess }) => {
               d’Henintsoa à 100%.
             </p>
 
-            {/* Barre de progression */}
             <div className="w-full h-4 bg-rose-100 rounded-full overflow-hidden mb-6 p-0.5">
               <div
                 className="h-full bg-gradient-to-r from-rose-500 via-red-500 to-amber-500 rounded-full transition-all duration-200"
@@ -1053,6 +1115,7 @@ const LoveChallengeModal = ({ isOpen, onClose, onSuccess }) => {
             </div>
 
             <button
+              type="button"
               onClick={handleHeartTap}
               className="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-rose-600 to-pink-500 text-white shadow-xl hover:scale-105 active:scale-90 transition-transform flex flex-col items-center justify-center cursor-pointer select-none"
             >
@@ -1081,6 +1144,7 @@ const LoveChallengeModal = ({ isOpen, onClose, onSuccess }) => {
 
             <div className="space-y-2.5 text-left">
               <button
+                type="button"
                 onClick={() => handleAnswer(true)}
                 className="w-full p-3.5 rounded-xl border-2 border-rose-200 hover:border-rose-500 hover:bg-rose-50 font-semibold text-sm text-gray-800 transition-all flex items-center justify-between cursor-pointer"
               >
@@ -1088,12 +1152,14 @@ const LoveChallengeModal = ({ isOpen, onClose, onSuccess }) => {
                 <Sparkles className="w-4 h-4 text-rose-500" />
               </button>
               <button
+                type="button"
                 onClick={() => handleAnswer(false)}
                 className="w-full p-3.5 rounded-xl border border-gray-200 hover:bg-gray-50 font-medium text-sm text-gray-600 transition-all cursor-pointer"
               >
                 La voisine du dessus
               </button>
               <button
+                type="button"
                 onClick={() => handleAnswer(true)}
                 className="w-full p-3.5 rounded-xl border-2 border-amber-200 hover:border-amber-500 hover:bg-amber-50 font-semibold text-sm text-gray-800 transition-all flex items-center justify-between cursor-pointer"
               >
@@ -1109,25 +1175,37 @@ const LoveChallengeModal = ({ isOpen, onClose, onSuccess }) => {
 };
 
 /**
- * Modal de personnalisation pour ajouter un bon ou éditer le mot doux final
+ * Modal de personnalisation : Bons, Mots doux & Photos
  */
 const CustomizeModal = ({
   isOpen,
   onClose,
   onAddCoupon,
+  petitMot,
+  onSavePetitMot,
   loveNote,
   onSaveLoveNote,
+  ellePhoto,
+  onSaveEllePhoto,
+  galleryPhotos,
+  onUpdateGalleryCaption,
 }) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Coquin");
   const [emoji, setEmoji] = useState("🔥");
+  const [petitMotDraft, setPetitMotDraft] = useState(petitMot);
   const [noteDraft, setNoteDraft] = useState(loveNote);
+  const [elleCaptionDraft, setElleCaptionDraft] = useState(ellePhoto.caption);
+  const [elleSrcDraft, setElleSrcDraft] = useState(ellePhoto.src);
   const [activeTab, setActiveTab] = useState("coupon");
 
   useEffect(() => {
+    setPetitMotDraft(petitMot);
     setNoteDraft(loveNote);
-  }, [loveNote, isOpen]);
+    setElleCaptionDraft(ellePhoto.caption);
+    setElleSrcDraft(ellePhoto.src);
+  }, [petitMot, loveNote, ellePhoto, isOpen]);
 
   if (!isOpen) return null;
 
@@ -1185,16 +1263,45 @@ const CustomizeModal = ({
     onClose();
   };
 
-  const handleNoteSubmit = (e) => {
+  const handleNotesSubmit = (e) => {
     e.preventDefault();
+    onSavePetitMot(petitMotDraft);
     onSaveLoveNote(noteDraft);
     onClose();
   };
 
+  const handlePhotoSubmit = (e) => {
+    e.preventDefault();
+    onSaveEllePhoto({
+      ...ellePhoto,
+      src: elleSrcDraft.trim() || "/photos/elle.jpeg",
+      candidates: [
+        elleSrcDraft.trim() || "/photos/elle.jpeg",
+        "/photos/elle.jpeg",
+        "/photos/elle.jpg",
+      ],
+      caption: elleCaptionDraft.trim() || ellePhoto.caption,
+    });
+    onClose();
+  };
+
+  const handleLocalFilePick = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setElleSrcDraft(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-rose-100 relative max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#FFFDF9] rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-amber-200 relative max-h-[90vh] overflow-y-auto">
         <button
+          type="button"
           onClick={onClose}
           className="absolute top-4 right-4 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 cursor-pointer"
         >
@@ -1205,37 +1312,31 @@ const CustomizeModal = ({
           Atelier Secret du Copain ✍️
         </h3>
         <p className="text-xs text-gray-500 mb-4">
-          Ajoute un bon sur mesure à gratter ou modifie la lettre d’amour pour
-          Henintsoa.
+          Personnalise les bons, les mots doux ou les photos de votre histoire.
         </p>
 
-        {/* Onglets */}
-        <div className="flex gap-2 p-1 bg-rose-50 rounded-xl mb-5">
-          <button
-            type="button"
-            onClick={() => setActiveTab("coupon")}
-            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              activeTab === "coupon"
-                ? "bg-white text-rose-600 shadow-sm"
-                : "text-gray-600 hover:text-rose-600"
-            }`}
-          >
-            + Nouveau Bon à Gratter
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("letter")}
-            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-              activeTab === "letter"
-                ? "bg-white text-rose-600 shadow-sm"
-                : "text-gray-600 hover:text-rose-600"
-            }`}
-          >
-            💌 Message Secret Final
-          </button>
+        <div className="flex gap-1.5 p-1 bg-rose-50 rounded-xl mb-5">
+          {[
+            { id: "coupon", label: "+ Bon" },
+            { id: "letter", label: "💌 Mots doux" },
+            { id: "photos", label: "📸 Photos" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                activeTab === tab.id
+                  ? "bg-white text-rose-600 shadow-sm"
+                  : "text-gray-600 hover:text-rose-600"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
-        {activeTab === "coupon" ? (
+        {activeTab === "coupon" && (
           <form onSubmit={handleCreate} className="space-y-4">
             <div>
               <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
@@ -1291,7 +1392,7 @@ const CustomizeModal = ({
                 placeholder="Ex: Bon pour une escapade surprise ce week-end"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm"
               />
             </div>
 
@@ -1305,7 +1406,7 @@ const CustomizeModal = ({
                 placeholder="Décris ce que tu promets à Henintsoa..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm resize-none"
               />
             </div>
 
@@ -1316,27 +1417,112 @@ const CustomizeModal = ({
               Ajouter ce bon à gratter ✨
             </button>
           </form>
-        ) : (
-          <form onSubmit={handleNoteSubmit} className="space-y-4">
+        )}
+
+        {activeTab === "letter" && (
+          <form onSubmit={handleNotesSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
-                Ta déclaration pour Henintsoa
+                Petit mot pour elle (avec photo elle.jpeg)
               </label>
               <textarea
-                rows={6}
+                rows={4}
+                required
+                value={petitMotDraft}
+                onChange={(e) => setPetitMotDraft(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm leading-relaxed"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                Mot final en bas de page
+              </label>
+              <textarea
+                rows={4}
                 required
                 value={noteDraft}
                 onChange={(e) => setNoteDraft(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-xl border border-gray-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm leading-relaxed"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm leading-relaxed"
               />
             </div>
             <button
               type="submit"
               className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-sm shadow-md hover:opacity-95 transition-all cursor-pointer"
             >
-              Enregistrer le mot doux 💌
+              Enregistrer les mots doux 💌
             </button>
           </form>
+        )}
+
+        {activeTab === "photos" && (
+          <div className="space-y-4">
+            <form
+              onSubmit={handlePhotoSubmit}
+              className="space-y-3 bg-rose-50/60 p-4 rounded-2xl border border-rose-100"
+            >
+              <p className="text-xs font-extrabold text-rose-800 uppercase">
+                Photo « Petit mot pour toi » (/photos/elle.jpeg)
+              </p>
+              <input
+                type="text"
+                value={elleSrcDraft}
+                onChange={(e) => setElleSrcDraft(e.target.value)}
+                placeholder="/photos/elle.jpeg"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+              />
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-semibold text-rose-700 bg-white px-3 py-1.5 rounded-lg border border-rose-200 cursor-pointer hover:bg-rose-50">
+                  Choisir un fichier local
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleLocalFilePick}
+                    className="hidden"
+                  />
+                </label>
+                <span className="text-[11px] text-gray-500">
+                  Dossier : public/photos/
+                </span>
+              </div>
+              <input
+                type="text"
+                value={elleCaptionDraft}
+                onChange={(e) => setElleCaptionDraft(e.target.value)}
+                placeholder="Légende sous la photo d'Henintsoa"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs"
+              />
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-xs shadow-sm cursor-pointer"
+              >
+                Mettre à jour la photo d’Henintsoa
+              </button>
+            </form>
+
+            <div className="space-y-2">
+              <p className="text-xs font-extrabold text-gray-700 uppercase">
+                Légendes de la galerie (« Nous, fous rires & romantique »)
+              </p>
+              {galleryPhotos.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white p-2.5 rounded-xl border border-gray-200"
+                >
+                  <div className="text-[11px] font-bold text-rose-700 mb-1">
+                    {item.title} ({item.id})
+                  </div>
+                  <input
+                    type="text"
+                    value={item.caption}
+                    onChange={(e) =>
+                      onUpdateGalleryCaption(item.id, e.target.value)
+                    }
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 text-xs text-gray-700"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </div>
@@ -1349,23 +1535,38 @@ const CustomizeModal = ({
 export default function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [isOpeningAnim, setIsOpeningAnim] = useState(false);
+
   const [coupons, setCoupons] = useState(() => {
     try {
-      const saved = localStorage.getItem("henintsoa_gift_coupons_v1");
+      const saved = localStorage.getItem("henintsoa_gift_coupons_v2");
       return saved ? JSON.parse(saved) : INITIAL_COUPONS;
     } catch {
       return INITIAL_COUPONS;
     }
   });
+
+  const [petitMot, setPetitMot] = useState(() => {
+    try {
+      return (
+        localStorage.getItem("henintsoa_petit_mot_v3") || INITIAL_PETIT_MOT
+      );
+    } catch {
+      return INITIAL_PETIT_MOT;
+    }
+  });
+
   const [loveNote, setLoveNote] = useState(() => {
     try {
       return (
-        localStorage.getItem("henintsoa_love_note_v1") || INITIAL_LOVE_NOTE
+        localStorage.getItem("henintsoa_love_note_v3") || INITIAL_LOVE_NOTE
       );
     } catch {
       return INITIAL_LOVE_NOTE;
     }
   });
+
+  const [ellePhoto, setEllePhoto] = useState(INITIAL_PHOTOS.elle);
+  const [galleryPhotos, setGalleryPhotos] = useState(INITIAL_PHOTOS.gallery);
 
   const [filter, setFilter] = useState("Tous");
   const [celebratingCoupon, setCelebratingCoupon] = useState(null);
@@ -1373,11 +1574,10 @@ export default function App() {
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
-  // Sauvegarde automatique dans le navigateur
   useEffect(() => {
     try {
       localStorage.setItem(
-        "henintsoa_gift_coupons_v1",
+        "henintsoa_gift_coupons_v2",
         JSON.stringify(coupons),
       );
     } catch (e) {
@@ -1387,29 +1587,27 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem("henintsoa_love_note_v1", loveNote);
+      localStorage.setItem("henintsoa_petit_mot_v3", petitMot);
+      localStorage.setItem("henintsoa_love_note_v3", loveNote);
     } catch (e) {
-      console.error("Erreur sauvegarde note:", e);
+      console.error("Erreur sauvegarde notes:", e);
     }
-  }, [loveNote]);
+  }, [petitMot, loveNote]);
 
-  // Animation d'ouverture du coffret cadeau
   const handleOpenGift = () => {
     setIsOpeningAnim(true);
     setTimeout(() => {
       setIsOpened(true);
       setIsOpeningAnim(false);
-    }, 750);
+    }, 650);
   };
 
-  // Révéler un coupon gratté
   const handleRevealCoupon = (id) => {
     setCoupons((prev) =>
       prev.map((c) => (c.id === id ? { ...c, scratched: true } : c)),
     );
   };
 
-  // Réclamer un coupon
   const handleClaimCoupon = (coupon) => {
     setCoupons((prev) =>
       prev.map((c) => (c.id === coupon.id ? { ...c, claimed: true } : c)),
@@ -1417,7 +1615,6 @@ export default function App() {
     setCelebratingCoupon(coupon);
   };
 
-  // Débloquer le coupon secret après réussite du défi
   const handleUnlockSecret = () => {
     setCoupons((prev) =>
       prev.map((c) => (c.locked ? { ...c, locked: false } : c)),
@@ -1425,15 +1622,24 @@ export default function App() {
     setIsChallengeOpen(false);
   };
 
-  // Ajouter un bon personnalisé
   const handleAddCoupon = (newCoupon) => {
     setCoupons((prev) => [newCoupon, ...prev]);
   };
 
-  // Réinitialiser tous les bons à gratter
+  const handleUpdateGalleryCaption = (id, newCaption) => {
+    setGalleryPhotos((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, caption: newCaption } : item,
+      ),
+    );
+  };
+
   const handleResetAll = () => {
     setCoupons(INITIAL_COUPONS);
+    setPetitMot(INITIAL_PETIT_MOT);
     setLoveNote(INITIAL_LOVE_NOTE);
+    setEllePhoto(INITIAL_PHOTOS.elle);
+    setGalleryPhotos(INITIAL_PHOTOS.gallery);
     setShowResetConfirm(false);
   };
 
@@ -1448,69 +1654,55 @@ export default function App() {
   const claimedCount = coupons.filter((c) => c.claimed).length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50 text-gray-800 font-sans selection:bg-rose-200 selection:text-rose-900">
-      {/* Styles d'animations personnalisées */}
+    <div className="min-h-screen bg-gradient-to-br from-[#FFFDF9] via-rose-50/70 to-amber-50/80 text-gray-800 font-sans selection:bg-rose-200 selection:text-rose-900">
       <style>{`
         @keyframes floatSlow {
           0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-12px) rotate(4deg); }
+          50% { transform: translateY(-10px) rotate(3deg); }
         }
         @keyframes heartFall {
           0% { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 1; }
           100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0; }
         }
         @keyframes pulseGlow {
-          0%, 100% { box-shadow: 0 0 25px rgba(244, 63, 94, 0.35); }
-          50% { box-shadow: 0 0 45px rgba(251, 113, 133, 0.65); }
+          0%, 100% { box-shadow: 0 0 24px rgba(244, 63, 94, 0.32); }
+          50% { box-shadow: 0 0 42px rgba(217, 119, 6, 0.45); }
         }
         .animate-float { animation: floatSlow 4s ease-in-out infinite; }
         .animate-heartFall { animation: heartFall linear forwards; }
         .animate-glow { animation: pulseGlow 3s infinite; }
       `}</style>
 
-      {/* =========================================================
-          ÉCRAN 1 : JOYEUX ANNIVERSAIRE & MINI-JEUX INTERACTIFS
-         ========================================================= */}
       {!isOpened ? (
         <div
           className={`transition-all duration-700 ${
-            isOpeningAnim
-              ? "scale-110 opacity-0 rotate-1"
-              : "scale-100 opacity-100"
+            isOpeningAnim ? "scale-105 opacity-0" : "scale-100 opacity-100"
           }`}
         >
-          <BirthdayMiniGames
-            onCompleteAll={handleOpenGift}
-            quizQuestions={INITIAL_QUIZ}
+          <BirthdayCandleScreen
+            onCompleteWish={handleOpenGift}
             onOpenCustomize={() => setIsCustomizeOpen(true)}
+            ellePhoto={ellePhoto}
           />
         </div>
       ) : (
-        /* =========================================================
-           ÉCRAN 2 : TABLEAU DE BORD DES BONS D'AMOUR À GRATTER
-           ========================================================= */
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          {/* En-tête supérieur */}
-          <header className="bg-white/85 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-lg border border-rose-100 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          {/* En-tête */}
+          <header className="bg-[#FFFDF9]/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-lg border border-amber-200/80 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-center md:text-left">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">
-                <Cake className="w-4 h-4 text-rose-500" />
-                <span>Joyeux Anniversaire Henintsoa 🎂</span>
+                <Cake className="w-4 h-4 text-amber-600" />
+                <span>Joyeux Anniversaire Henintsoa</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-                Tes Bons d’Amour & Désirs ✨
+                Ton Petit Mot, Nos Souvenirs & Tes Bons ✨
               </h1>
               <p className="text-sm text-gray-600 mt-1">
-                Gratte chaque carte dorée pour découvrir ta surprise, puis
-                clique sur{" "}
-                <span className="font-semibold text-rose-600">
-                  « Réclamer ce bon »
-                </span>{" "}
-                quand tu es prête !
+                Savoure nos photos puis gratte tes cartes cadeaux pour réclamer
+                tes surprises !
               </p>
             </div>
 
-            {/* Compteurs & Bouton d'édition */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <div className="px-4 py-2 rounded-2xl bg-rose-50 border border-rose-200 text-center">
                 <span className="block text-lg font-extrabold text-rose-600">
@@ -1522,7 +1714,7 @@ export default function App() {
               </div>
 
               <div className="px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-center">
-                <span className="block text-lg font-extrabold text-amber-600">
+                <span className="block text-lg font-extrabold text-amber-700">
                   {claimedCount}/{coupons.length}
                 </span>
                 <span className="text-[11px] font-semibold text-gray-500 uppercase">
@@ -1531,9 +1723,9 @@ export default function App() {
               </div>
 
               <button
+                type="button"
                 onClick={() => setIsCustomizeOpen(true)}
                 className="px-4 py-3 rounded-2xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all cursor-pointer"
-                title="Ajouter un bon ou modifier le message"
               >
                 <Plus className="w-4 h-4 text-amber-400" />
                 <span>Personnaliser</span>
@@ -1541,7 +1733,20 @@ export default function App() {
             </div>
           </header>
 
-          {/* Barre de filtres par humeur */}
+          {/* 1. Carte dédiée : Petit mot pour elle (/photos/elle.jpeg) */}
+          <PetitMotCard
+            ellePhoto={ellePhoto}
+            petitMot={petitMot}
+            onEdit={() => setIsCustomizeOpen(true)}
+          />
+
+          {/* 2. Carte dédiée : Nous, nos fous rires & moments romantiques */}
+          <NousMomentsCard
+            galleryPhotos={galleryPhotos}
+            onEdit={() => setIsCustomizeOpen(true)}
+          />
+
+          {/* 3. Bons cadeaux à gratter */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div className="flex flex-wrap items-center gap-2">
               {[
@@ -1552,11 +1757,12 @@ export default function App() {
               ].map((tab) => (
                 <button
                   key={tab.label}
+                  type="button"
                   onClick={() => setFilter(tab.label)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     filter === tab.label
                       ? "bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-md"
-                      : "bg-white text-gray-600 hover:bg-rose-50 border border-rose-100"
+                      : "bg-[#FFFDF9] text-gray-600 hover:bg-rose-50 border border-amber-200/70"
                   }`}
                 >
                   <span>{tab.icon}</span>
@@ -1566,15 +1772,15 @@ export default function App() {
             </div>
 
             <button
+              type="button"
               onClick={() => setIsOpened(false)}
               className="text-xs font-semibold text-gray-500 hover:text-rose-600 flex items-center gap-1 cursor-pointer"
             >
               <Cake className="w-3.5 h-3.5" />
-              <span>Rejouer aux mini-jeux d’anniversaire</span>
+              <span>Revenir souffler les bougies</span>
             </button>
           </div>
 
-          {/* Grille des cartes à gratter */}
           <main className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {filteredCoupons.map((coupon) => (
               <ScratchCard
@@ -1587,9 +1793,9 @@ export default function App() {
             ))}
           </main>
 
-          {/* Section Lettre d'amour finale */}
+          {/* Mot final */}
           <section className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 rounded-3xl p-1 shadow-xl mb-8">
-            <div className="bg-white rounded-[1.4rem] p-6 sm:p-8 relative">
+            <div className="bg-[#FFFDF9] rounded-[1.4rem] p-6 sm:p-8 relative">
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
@@ -1597,15 +1803,16 @@ export default function App() {
                   </div>
                   <div>
                     <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">
-                      Un petit mot doux pour toi, Henintsoa
+                      Un dernier mot pour toi
                     </h2>
                     <p className="text-xs text-gray-500">
-                      À relire sans modération
+                      À relire quand tu veux
                     </p>
                   </div>
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setIsCustomizeOpen(true)}
                   className="p-2 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                   title="Modifier ce message"
@@ -1620,10 +1827,10 @@ export default function App() {
             </div>
           </section>
 
-          {/* Pied de page avec option de réinitialisation */}
           <footer className="text-center pb-6">
             {!showResetConfirm ? (
               <button
+                type="button"
                 onClick={() => setShowResetConfirm(true)}
                 className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-rose-600 transition-colors cursor-pointer"
               >
@@ -1631,17 +1838,19 @@ export default function App() {
                 <span>Remettre les cartes à gratter à zéro</span>
               </button>
             ) : (
-              <div className="inline-flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow border border-rose-200 text-xs">
+              <div className="inline-flex items-center gap-3 bg-[#FFFDF9] px-4 py-2 rounded-full shadow border border-rose-200 text-xs">
                 <span className="font-medium text-gray-700">
                   Tout réinitialiser ?
                 </span>
                 <button
+                  type="button"
                   onClick={handleResetAll}
                   className="font-bold text-rose-600 hover:underline cursor-pointer"
                 >
                   Oui, regratter !
                 </button>
                 <button
+                  type="button"
                   onClick={() => setShowResetConfirm(false)}
                   className="font-medium text-gray-500 hover:underline cursor-pointer"
                 >
@@ -1653,7 +1862,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Modals interactives */}
       <CelebrationOverlay
         activeCoupon={celebratingCoupon}
         onClose={() => setCelebratingCoupon(null)}
@@ -1669,8 +1877,14 @@ export default function App() {
         isOpen={isCustomizeOpen}
         onClose={() => setIsCustomizeOpen(false)}
         onAddCoupon={handleAddCoupon}
+        petitMot={petitMot}
+        onSavePetitMot={setPetitMot}
         loveNote={loveNote}
         onSaveLoveNote={setLoveNote}
+        ellePhoto={ellePhoto}
+        onSaveEllePhoto={setEllePhoto}
+        galleryPhotos={galleryPhotos}
+        onUpdateGalleryCaption={handleUpdateGalleryCaption}
       />
     </div>
   );
