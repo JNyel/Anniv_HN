@@ -115,15 +115,30 @@ const INITIAL_PETIT_MOT = `Joyeux Anniversaire ma chère Bekizitina! 🎂❤️\
 const INITIAL_LOVE_NOTE = `Joyeux Anniversaire Piso ! 🎂✨\n\nChaque souvenir avec toi, qu'il soit plein de fous rires absurdes ou de regards tendres, est un trésor que je garde précieusement. Pioche dans tes bons cadeaux quand tu veux et fais-moi savoir lequel tu utilises en premier 😘\n\nÀ nous deux, pour encore plein d'années merveilleuses ❤️`;
 
 /**
+ * Helper pour résoudre le chemin des photos dans public/photos/
+ * Compatible ES2015, fonctionne en local (/Anniv_HN/) et sur GitHub Pages.
+ */
+const getPhotoUrl = (filename) => {
+  const pathname =
+    typeof window !== "undefined" ? window.location.pathname : "/";
+  const base = pathname.startsWith("/Anniv_HN") ? "/Anniv_HN/" : "/";
+  return `${base}photos/${filename}`;
+};
+
+/**
  * Configuration initiale des photos dans public/photos/
  * Inclut : elle.jpeg et les 12 photos exactes du dossier public/photos/
  */
 const INITIAL_PHOTOS = {
   elle: {
     id: "elle",
-    src: "/photos/elle.jpeg",
-    candidates: ["/photos/elle.jpeg", "/photos/elle.jpg", "/photos/elle.png"],
-    label: "Elle — La star du jour",
+    src: getPhotoUrl("elle.jpeg"),
+    candidates: [
+      getPhotoUrl("elle.jpeg"),
+      getPhotoUrl("elle.jpg"),
+      getPhotoUrl("elle.png"),
+    ],
+    label: "ELLE — LA STAR DU JOUR",
     mood: "Éblouissante",
     caption:
       "La plus belle vue du monde, surtout quand tu souris comme ça ✨❤️",
@@ -131,11 +146,11 @@ const INITIAL_PHOTOS = {
   gallery: [
     {
       id: "nous_special",
-      src: "/photos/nous_spécialjpeg",
+      src: getPhotoUrl("nous_spécialjpeg"),
       candidates: [
-        "/photos/nous_spécialjpeg",
-        "/photos/nous_spécial.jpeg",
-        "/photos/nous_special.jpeg",
+        getPhotoUrl("nous_spécialjpeg"),
+        getPhotoUrl("nous_special.jpeg"),
+        getPhotoUrl("nous_spécial.jpeg"),
       ],
       tag: "Spécial",
       title: "Notre moment spécial",
@@ -144,33 +159,44 @@ const INITIAL_PHOTOS = {
     },
     {
       id: "romantique",
-      src: "/photos/romantique.jpeg",
-      candidates: ["/photos/romantique.jpeg", "/photos/romantique.jpg"],
+      src: getPhotoUrl("romantique.jpeg"),
+      candidates: [
+        getPhotoUrl("romantique.jpeg"),
+        getPhotoUrl("romantique.jpg"),
+      ],
       tag: "Romantique",
       title: "Sous le même ciel",
       caption:
-        "Douceur, regards complices et promesse de plein d’autres soirées à deux 🥂🌹",
+        "Douceur, regards complices et promesse de plein d’autres soirées à deux 🌅🌹",
+    },
+    {
+      id: "nous6",
+      src: getPhotoUrl("nous6.jpeg"),
+      candidates: [getPhotoUrl("nous6.jpeg"), getPhotoUrl("nous6.jpg")],
+      tag: "Romantique",
+      title: "Tout contre toi",
+      caption: "Mon endroit préféré au monde : juste là, tout près de toi ❤️✨",
     },
     {
       id: "nous1",
-      src: "/photos/nous1.jpeg",
-      candidates: ["/photos/nous1.jpeg", "/photos/nous1.jpg"],
+      src: getPhotoUrl("nous1.jpeg"),
+      candidates: [getPhotoUrl("nous1.jpeg"), getPhotoUrl("nous1.jpg")],
       tag: "Souvenirs",
       title: "Complicité #1",
       caption: "Un instant volé qui vaut tout l’or du monde.",
     },
     {
       id: "nous2",
-      src: "/photos/nous2.jpeg",
-      candidates: ["/photos/nous2.jpeg", "/photos/nous2.jpg"],
+      src: getPhotoUrl("nous2.jpeg"),
+      candidates: [getPhotoUrl("nous2.jpeg"), getPhotoUrl("nous2.jpg")],
       tag: "Souvenirs",
       title: "Complicité #2",
       caption: "Encore et toujours toi, mon préféré de tous les chapitres.",
     },
     {
       id: "nous4",
-      src: "/photos/nous4.jpeg",
-      candidates: ["/photos/nous4.jpeg", "/photos/nous4.jpg"],
+      src: getPhotoUrl("nous4.jpeg"),
+      candidates: [getPhotoUrl("nous4.jpeg"), getPhotoUrl("nous4.jpg")],
       tag: "Souvenirs",
       title: "Toujours ensemble",
       caption:
@@ -178,73 +204,66 @@ const INITIAL_PHOTOS = {
     },
     {
       id: "nous5",
-      src: "/photos/nous5.jpeg",
-      candidates: ["/photos/nous5.jpeg", "/photos/nous5.jpg"],
+      src: getPhotoUrl("nous5.jpeg"),
+      candidates: [getPhotoUrl("nous5.jpeg"), getPhotoUrl("nous5.jpg")],
       tag: "Souvenirs",
       title: "Nos petits instants",
       caption:
-        "Ces petits moments simples du quotidien que j’aime plus que tout 💖",
-    },
-    {
-      id: "nous6",
-      src: "/photos/nous6.jpeg",
-      candidates: ["/photos/nous6.jpeg", "/photos/nous6.jpg"],
-      tag: "Romantique",
-      title: "Mon endroit préféré",
-      caption: "Là où je me sens toujours à ma place : tout contre toi ❤️",
+        "Ces petits moments simples du quotidien que j’aime plus que tout ❤️",
     },
     {
       id: "post1",
-      src: "/photos/post1.jpeg",
-      candidates: ["/photos/post1.jpeg", "/photos/post1.jpg"],
+      src: getPhotoUrl("post1.jpeg"),
+      candidates: [getPhotoUrl("post1.jpeg"), getPhotoUrl("post1.jpg")],
       tag: "Souvenirs",
       title: "Souvenir Post 1",
       caption:
-        "Notre duo iconique, toujours prêt à immortaliser le moment 📸✨",
+        "Le genre de moment où on se regarde et on éclate de rire sans raison 😂",
     },
     {
       id: "post2",
-      src: "/photos/post2.jpeg",
-      candidates: ["/photos/post2.jpeg", "/photos/post2.jpg"],
+      src: getPhotoUrl("post2.jpeg"),
+      candidates: [getPhotoUrl("post2.jpeg"), getPhotoUrl("post2.jpg")],
       tag: "Souvenirs",
       title: "Souvenir Post 2",
-      caption: "La même complicité, le même sourire et encore plus d’amour 😘",
+      caption:
+        "Notre énergie taquine qui rend chaque journée impossible à ennuyer 😍",
     },
     {
       id: "notre_fous_rire",
-      src: "/photos/notre_fous_rire.jpeg",
+      src: getPhotoUrl("notre_fous_rire.jpeg"),
       candidates: [
-        "/photos/notre_fous_rire.jpeg",
-        "/photos/notre_fous_rire.jpg",
+        getPhotoUrl("notre_fous_rire.jpeg"),
+        getPhotoUrl("notre_fous_rire.jpg"),
       ],
       tag: "Fou rire",
       title: "Nos fous rires",
       caption:
-        "Les fous rires à en avoir mal aux abdos — mon remède préféré ! 🤣💖",
+        "Les fous rires à en avoir mal aux abdos — mon remède préféré ! 🤣❤️",
     },
     {
       id: "notre_fous_rire1",
-      src: "/photos/notre_fous_rire1.jpeg",
+      src: getPhotoUrl("notre_fous_rire1.jpeg"),
       candidates: [
-        "/photos/notre_fous_rire1.jpeg",
-        "/photos/notre_fous_rire1.jpg",
+        getPhotoUrl("notre_fous_rire1.jpeg"),
+        getPhotoUrl("notre_fous_rire1.jpg"),
       ],
       tag: "Fou rire",
       title: "Fous rires #2",
       caption:
-        "Quand un seul regard suffit pour qu’on parte en fou rire incontrôlable 😂",
+        "Impossible de garder son sérieux plus de trois secondes avec toi 😂✨",
     },
     {
       id: "notre_fous_rire2",
-      src: "/photos/notre_fous_rire2.jpeg",
+      src: getPhotoUrl("notre_fous_rire2.jpeg"),
       candidates: [
-        "/photos/notre_fous_rire2.jpeg",
-        "/photos/notre_fous_rire2.jpg",
+        getPhotoUrl("notre_fous_rire2.jpeg"),
+        getPhotoUrl("notre_fous_rire2.jpg"),
       ],
       tag: "Fou rire",
       title: "Fous rires #3",
       caption:
-        "Impossible de rester sérieux plus de cinq secondes avec toi 😜🎉",
+        "Nos délires rien qu’à nous, que personne d’autre ne peut comprendre 🤪💕",
     },
   ],
 };
@@ -700,7 +719,7 @@ const NousMomentsCard = ({ galleryPhotos, onEdit }) => {
                     alt={photo.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     fallbackEmoji={cfg.fallbackEmoji}
-                    fallbackText={`${photo.src.replace("/photos/", "")} dans public/photos/`}
+                    fallbackText={`${photo.src.split("/").pop()} dans public/photos/`}
                   />
                   <span
                     className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold shadow-sm ${cfg.badgeClass}`}
@@ -1272,13 +1291,14 @@ const CustomizeModal = ({
 
   const handlePhotoSubmit = (e) => {
     e.preventDefault();
+    const cleanedSrc = elleSrcDraft.trim() || getPhotoUrl("elle.jpeg");
     onSaveEllePhoto({
       ...ellePhoto,
-      src: elleSrcDraft.trim() || "/photos/elle.jpeg",
+      src: cleanedSrc,
       candidates: [
-        elleSrcDraft.trim() || "/photos/elle.jpeg",
-        "/photos/elle.jpeg",
-        "/photos/elle.jpg",
+        cleanedSrc,
+        getPhotoUrl("elle.jpeg"),
+        getPhotoUrl("elle.jpg"),
       ],
       caption: elleCaptionDraft.trim() || ellePhoto.caption,
     });
@@ -1548,7 +1568,7 @@ export default function App() {
   const [petitMot, setPetitMot] = useState(() => {
     try {
       return (
-        localStorage.getItem("henintsoa_petit_mot_v3") || INITIAL_PETIT_MOT
+        localStorage.getItem("henintsoa_petit_mot_v4") || INITIAL_PETIT_MOT
       );
     } catch {
       return INITIAL_PETIT_MOT;
@@ -1558,7 +1578,7 @@ export default function App() {
   const [loveNote, setLoveNote] = useState(() => {
     try {
       return (
-        localStorage.getItem("henintsoa_love_note_v3") || INITIAL_LOVE_NOTE
+        localStorage.getItem("henintsoa_love_note_v4") || INITIAL_LOVE_NOTE
       );
     } catch {
       return INITIAL_LOVE_NOTE;
@@ -1587,8 +1607,8 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem("henintsoa_petit_mot_v3", petitMot);
-      localStorage.setItem("henintsoa_love_note_v3", loveNote);
+      localStorage.setItem("henintsoa_petit_mot_v4", petitMot);
+      localStorage.setItem("henintsoa_love_note_v4", loveNote);
     } catch (e) {
       console.error("Erreur sauvegarde notes:", e);
     }
